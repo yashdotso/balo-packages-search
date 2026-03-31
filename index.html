@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Start Packages | Balo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #3d3af2;
+      --primary-light: #eef2ff;
+      --primary-hover: #3330d4;
+      --surface: #ffffff;
+      --background: #f9fafb;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 6px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--background);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+      padding: 48px 24px 32px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    /* Search Bar */
+    .search-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 4px 4px 4px 20px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(61, 58, 242, 0.1);
+    }
+
+    .search-icon {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-btn {
+      padding: 12px 24px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Category Tabs */
+    .categories-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+
+    .categories-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 16px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-tab {
+      padding: 10px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .category-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .category-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Product Chips */
+    .products-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 16px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s, padding 0.3s;
+    }
+
+    .products-row.visible {
+      max-height: 200px;
+      padding-bottom: 16px;
+    }
+
+    .product-chip {
+      padding: 6px 14px;
+      background: var(--primary-light);
+      border: 1px solid transparent;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .product-chip:hover {
+      background: #dde1ff;
+    }
+
+    .product-chip.selected {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+    }
+
+    /* Filter Sidebar */
+    .filter-sidebar {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 140px;
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .filter-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .clear-filters {
+      font-size: 13px;
+      color: var(--primary);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-weight: 500;
+    }
+
+    .clear-filters:hover {
+      text-decoration: underline;
+    }
+
+    .filter-group {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-item label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-item:hover label {
+      color: var(--text-primary);
+    }
+
+    /* Range Slider */
+    .range-inputs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .range-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .range-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .range-separator {
+      flex-shrink: 0;
+    }
+
+    .range-separator {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Toggle Switch */
+    .toggle-group {
+      display: flex;
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 4px;
+    }
+
+    .toggle-option {
+      flex: 1;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-option.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Results Section */
+    .results-section {
+      min-width: 0;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .results-count {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .results-count strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .sort-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-dropdown label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sort-dropdown select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    /* Active Filters */
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .active-filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--primary-light);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .active-filter-tag button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 0;
+    }
+
+    .active-filter-tag button:hover {
+      color: var(--primary-hover);
+    }
+
+    /* Package Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* Package Card */
+    .package-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .package-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .category-badge {
+      padding: 4px 10px;
+      background: var(--primary-light);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .price-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .price-badge .price-type {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .package-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .package-summary {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .package-products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .package-product-tag {
+      padding: 4px 10px;
+      background: var(--background);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .package-product-more {
+      padding: 4px 10px;
+      background: transparent;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .expert-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .expert-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .expert-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expert-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .expert-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .expert-rating {
+      color: var(--warning);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-item svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .footer-item strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+
+    .empty-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--primary);
+    }
+
+    .empty-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .empty-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-sidebar {
+        display: none;
+      }
+
+      .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .search-btn {
+        padding: 12px 16px;
+      }
+
+      .packages-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mobile-filter-btn {
+        display: flex;
+      }
+    }
+
+    .mobile-filter-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-filter-btn {
+        display: flex;
+      }
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--border-light) 25%, var(--background) 50%, var(--border-light) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <div class="logo-mark">B</div>
+        <span class="logo-text">Balo</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/search" class="nav-link">Find Experts</a>
+        <a href="/packages" class="nav-link active">Quick Start Packages</a>
+        <a href="/how-it-works" class="nav-link">How It Works</a>
+        <a href="/login" class="btn btn-secondary">Log In</a>
+        <a href="/signup" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">Quick Start Packages</h1>
+    <p class="hero-subtitle">Find pre-built Salesforce solutions from vetted experts. Get started faster.</p>
+    
+    <div class="search-container">
+      <div class="search-bar">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" class="search-input" placeholder="Search packages, e.g. 'Field Service setup' or 'Data Cloud migration'..." id="searchInput">
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Tabs -->
+  <section class="categories-section">
+    <div class="categories-container">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="category-tab active" data-category="all">All</button>
+        <button class="category-tab" data-category="ai">AI</button>
+        <button class="category-tab" data-category="service-cloud">Service Cloud</button>
+        <button class="category-tab" data-category="sales-cloud">Sales Cloud</button>
+        <button class="category-tab" data-category="marketing-cloud">Marketing Cloud</button>
+        <button class="category-tab" data-category="data-cloud">Data Cloud</button>
+        <button class="category-tab" data-category="commerce-cloud">Commerce Cloud</button>
+        <button class="category-tab" data-category="revenue-cloud">Revenue Cloud</button>
+        <button class="category-tab" data-category="experience-cloud">Experience Cloud</button>
+        <button class="category-tab" data-category="analytics-cloud">Analytics Cloud</button>
+      </div>
+      
+      <div class="products-row" id="productsRow">
+        <!-- Products will be populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar">
+      <div class="filter-header">
+        <h3 class="filter-title">Filters</h3>
+        <button class="clear-filters" id="clearFilters">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Price Range (USD)</label>
+        <div class="range-inputs">
+          <input type="number" class="range-input" placeholder="Min" id="priceMin">
+          <span class="range-separator">to</span>
+          <input type="number" class="range-input" placeholder="Max" id="priceMax">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Expert Location</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" value="australia">
+            <span>Australia</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="united-states">
+            <span>United States</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="united-kingdom">
+            <span>United Kingdom</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="india">
+            <span>India</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="philippines">
+            <span>Philippines</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Language</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" value="english" checked>
+            <span>English</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="spanish">
+            <span>Spanish</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="french">
+            <span>French</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="german">
+            <span>German</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="portuguese">
+            <span>Portuguese</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Expert Type</label>
+        <div class="toggle-group">
+          <button class="toggle-option active" data-type="all">All</button>
+          <button class="toggle-option" data-type="agency">Agency</button>
+          <button class="toggle-option" data-type="freelancer">Freelancer</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Timeline (weeks)</label>
+        <div class="range-inputs">
+          <input type="number" class="range-input" placeholder="Min" id="timelineMin">
+          <span class="range-separator">to</span>
+          <input type="number" class="range-input" placeholder="Max" id="timelineMax">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Results -->
+    <section class="results-section">
+      <div class="results-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="mobile-filter-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="16" y2="12"/>
+              <line x1="4" y1="18" x2="12" y2="18"/>
+            </svg>
+            Filters
+          </button>
+          <p class="results-count"><strong id="resultsCount">24</strong> packages found</p>
+        </div>
+        <div class="sort-dropdown">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect">
+            <option value="relevance">Relevance</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters">
+        <!-- Active filters will be shown here -->
+      </div>
+
+      <div class="packages-grid" id="packagesGrid">
+        <!-- Package cards will be populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Product data by category
+    const categoryProducts = {
+      'ai': ['Agent Force', 'Einstein AI', 'Einstein Copilot', 'Einstein GPT', 'Prompt Builder'],
+      'service-cloud': ['Digital Engagement', 'Field Service', 'Service Cloud Voice', 'Case Management', 'Knowledge Base', 'Omni-Channel'],
+      'sales-cloud': ['Lead Management', 'Opportunity Management', 'Sales Forecasting', 'Territory Management', 'Partner Portal'],
+      'marketing-cloud': ['Journey Builder', 'Email Studio', 'Social Studio', 'Advertising Studio', 'Mobile Studio', 'Pardot'],
+      'data-cloud': ['Data Integration', 'Customer 360', 'Identity Resolution', 'Segmentation', 'Data Activation'],
+      'commerce-cloud': ['B2C Commerce', 'B2B Commerce', 'Order Management', 'Headless Commerce', 'Payment Integration'],
+      'revenue-cloud': ['CPQ', 'Billing', 'Subscription Management', 'Revenue Recognition', 'Contract Lifecycle'],
+      'experience-cloud': ['Community Portal', 'Partner Portal', 'Customer Portal', 'Help Center', 'LWR Sites'],
+      'analytics-cloud': ['CRM Analytics', 'Tableau', 'Reports & Dashboards', 'Einstein Discovery', 'Data Visualization']
+    };
+
+    // Mock package data
+    const packages = [
+      {
+        id: 1,
+        title: "Field Service Lightning Complete Setup",
+        summary: "End-to-end Field Service implementation including mobile workforce management, scheduling optimization, and work order automation for service teams.",
+        category: "service-cloud",
+        products: ["Field Service", "Mobile App", "Scheduling"],
+        price: 8500,
+        priceType: "fixed",
+        timeline: "4-6",
+        expert: { name: "Sarah Mitchell", initials: "SM", rating: 4.9, country: "Australia" },
+        expertType: "freelancer"
+      },
+      {
+        id: 2,
+        title: "Agent Force AI Implementation",
+        summary: "Deploy autonomous AI agents to handle customer inquiries, automate routine tasks, and provide 24/7 intelligent support with seamless human handoff.",
+        category: "ai",
+        products: ["Agent Force", "Einstein AI", "Service Cloud"],
+        price: 12000,
+        priceType: "fixed",
+        timeline: "6-8",
+        expert: { name: "Tech Wizards Agency", initials: "TW", rating: 4.8, country: "United States" },
+        expertType: "agency"
+      },
+      {
+        id: 3,
+        title: "Data Cloud Quick Start",
+        summary: "Unify your customer data from multiple sources, create golden records, and enable real-time personalization across all touchpoints.",
+        category: "data-cloud",
+        products: ["Data Integration", "Identity Resolution", "Segmentation"],
+        price: 150,
+        priceType: "hourly",
+        timeline: "3-5",
+        expert: { name: "James Chen", initials: "JC", rating: 5.0, country: "United Kingdom" },
+        expertType: "freelancer"
+      },
+      {
+        id: 4,
+        title: "CPQ Implementation & Optimization",
+        summary: "Configure products, pricing rules, and quoting workflows. Includes approval processes, guided selling, and integration with billing systems.",
+        category: "revenue-cloud",
+        products: ["CPQ", "Billing", "Contract Lifecycle"],
+        price: 9500,
+        priceType: "fixed",
+        timeline: "5-7",
+        expert: { name: "RevOps Partners", initials: "RP", rating: 4.7, country: "Australia" },
+        expertType: "agency"
+      },
+      {
+        id: 5,
+        title: "Marketing Cloud Journey Builder Setup",
+        summary: "Design and implement automated customer journeys with personalized email, SMS, and push notifications based on behavior and preferences.",
+        category: "marketing-cloud",
+        products: ["Journey Builder", "Email Studio", "Mobile Studio"],
+        price: 7200,
+        priceType: "fixed",
+        timeline: "3-4",
+        expert: { name: "Maria Santos", initials: "MS", rating: 4.9, country: "Philippines" },
+        expertType: "freelancer"
+      },
+      {
+        id: 6,
+        title: "Sales Cloud Optimization Package",
+        summary: "Streamline your sales process with optimized lead management, opportunity tracking, forecasting dashboards, and automated workflows.",
+        category: "sales-cloud",
+        products: ["Lead Management", "Opportunity Management", "Sales Forecasting"],
+        price: 5500,
+        priceType: "fixed",
+        timeline: "2-3",
+        expert: { name: "Alex Kumar", initials: "AK", rating: 4.6, country: "India" },
+        expertType: "freelancer"
+      },
+      {
+        id: 7,
+        title: "Experience Cloud Portal Development",
+        summary: "Build a branded self-service portal for customers or partners with knowledge base, case management, and community features.",
+        category: "experience-cloud",
+        products: ["Community Portal", "Knowledge Base", "LWR Sites"],
+        price: 11000,
+        priceType: "fixed",
+        timeline: "6-8",
+        expert: { name: "Digital Forge", initials: "DF", rating: 4.8, country: "United States" },
+        expertType: "agency"
+      },
+      {
+        id: 8,
+        title: "Einstein Analytics Dashboard Suite",
+        summary: "Create executive dashboards and embedded analytics with AI-powered insights, predictions, and recommendations for data-driven decisions.",
+        category: "analytics-cloud",
+        products: ["CRM Analytics", "Einstein Discovery", "Data Visualization"],
+        price: 6800,
+        priceType: "fixed",
+        timeline: "3-4",
+        expert: { name: "Nina Patel", initials: "NP", rating: 4.9, country: "United Kingdom" },
+        expertType: "freelancer"
+      },
+      {
+        id: 9,
+        title: "B2B Commerce Cloud Implementation",
+        summary: "Launch a B2B commerce storefront with catalog management, custom pricing, account hierarchies, and ERP integration.",
+        category: "commerce-cloud",
+        products: ["B2B Commerce", "Order Management", "Payment Integration"],
+        price: 18000,
+        priceType: "fixed",
+        timeline: "8-12",
+        expert: { name: "Commerce Pros", initials: "CP", rating: 4.7, country: "Australia" },
+        expertType: "agency"
+      },
+      {
+        id: 10,
+        title: "Service Cloud Voice Integration",
+        summary: "Connect your telephony system with Service Cloud for screen pops, automatic call logging, real-time transcription, and Einstein recommendations.",
+        category: "service-cloud",
+        products: ["Service Cloud Voice", "Omni-Channel", "Einstein AI"],
+        price: 125,
+        priceType: "hourly",
+        timeline: "2-4",
+        expert: { name: "Tom Richards", initials: "TR", rating: 4.8, country: "United States" },
+        expertType: "freelancer"
+      },
+      {
+        id: 11,
+        title: "Pardot Marketing Automation",
+        summary: "Set up B2B marketing automation with lead scoring, nurture campaigns, ROI reporting, and Salesforce CRM integration.",
+        category: "marketing-cloud",
+        products: ["Pardot", "Lead Management", "Email Studio"],
+        price: 6500,
+        priceType: "fixed",
+        timeline: "3-5",
+        expert: { name: "Growth Stack", initials: "GS", rating: 4.6, country: "India" },
+        expertType: "agency"
+      },
+      {
+        id: 12,
+        title: "Einstein GPT Customization",
+        summary: "Implement generative AI across your Salesforce org with custom prompts, grounding in your data, and trust layer configuration.",
+        category: "ai",
+        products: ["Einstein GPT", "Prompt Builder", "Einstein Copilot"],
+        price: 175,
+        priceType: "hourly",
+        timeline: "2-3",
+        expert: { name: "Dr. Lisa Wong", initials: "LW", rating: 5.0, country: "United States" },
+        expertType: "freelancer"
+      }
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let selectedProducts = [];
+    let searchQuery = '';
+
+    // DOM Elements
+    const categoryTabs = document.getElementById('categoryTabs');
+    const productsRow = document.getElementById('productsRow');
+    const packagesGrid = document.getElementById('packagesGrid');
+    const resultsCount = document.getElementById('resultsCount');
+    const searchInput = document.getElementById('searchInput');
+    const activeFiltersContainer = document.getElementById('activeFilters');
+
+    // Render category tabs
+    categoryTabs.addEventListener('click', (e) => {
+      if (e.target.classList.contains('category-tab')) {
+        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        activeCategory = e.target.dataset.category;
+        selectedProducts = [];
+        renderProducts();
+        renderPackages();
+        renderActiveFilters();
+      }
+    });
+
+    // Render products for selected category
+    function renderProducts() {
+      if (activeCategory === 'all') {
+        productsRow.classList.remove('visible');
+        productsRow.innerHTML = '';
+        return;
+      }
+
+      const products = categoryProducts[activeCategory] || [];
+      productsRow.innerHTML = products.map(product => `
+        <button class="product-chip ${selectedProducts.includes(product) ? 'selected' : ''}" data-product="${product}">
+          ${product}
+        </button>
+      `).join('');
+      productsRow.classList.add('visible');
+
+      // Add click handlers
+      productsRow.querySelectorAll('.product-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const product = chip.dataset.product;
+          if (selectedProducts.includes(product)) {
+            selectedProducts = selectedProducts.filter(p => p !== product);
+            chip.classList.remove('selected');
+          } else {
+            selectedProducts.push(product);
+            chip.classList.add('selected');
+          }
+          renderPackages();
+          renderActiveFilters();
+        });
+      });
+    }
+
+    // Render active filters
+    function renderActiveFilters() {
+      const filters = [];
+      
+      if (activeCategory !== 'all') {
+        const categoryName = activeCategory.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        filters.push({ type: 'category', value: categoryName, key: activeCategory });
+      }
+      
+      selectedProducts.forEach(product => {
+        filters.push({ type: 'product', value: product, key: product });
+      });
+
+      if (searchQuery) {
+        filters.push({ type: 'search', value: `"${searchQuery}"`, key: searchQuery });
+      }
+
+      activeFiltersContainer.innerHTML = filters.map(filter => `
+        <span class="active-filter-tag">
+          ${filter.value}
+          <button data-type="${filter.type}" data-key="${filter.key}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </span>
+      `).join('');
+
+      // Add remove handlers
+      activeFiltersContainer.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.type;
+          const key = btn.dataset.key;
+          
+          if (type === 'category') {
+            activeCategory = 'all';
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+            selectedProducts = [];
+            renderProducts();
+          } else if (type === 'product') {
+            selectedProducts = selectedProducts.filter(p => p !== key);
+            renderProducts();
+          } else if (type === 'search') {
+            searchQuery = '';
+            searchInput.value = '';
+          }
+          
+          renderPackages();
+          renderActiveFilters();
+        });
+      });
+    }
+
+    // Render packages
+    function renderPackages() {
+      let filtered = [...packages];
+
+      // Filter by category
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(p => p.category === activeCategory);
+      }
+
+      // Filter by selected products
+      if (selectedProducts.length > 0) {
+        filtered = filtered.filter(p => 
+          selectedProducts.some(sp => p.products.includes(sp))
+        );
+      }
+
+      // Filter by search
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filtered = filtered.filter(p => 
+          p.title.toLowerCase().includes(query) ||
+          p.summary.toLowerCase().includes(query) ||
+          p.products.some(prod => prod.toLowerCase().includes(query))
+        );
+      }
+
+      resultsCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        packagesGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+            </div>
+            <h3 class="empty-title">No packages found</h3>
+            <p class="empty-text">Try adjusting your filters or search terms to find what you're looking for.</p>
+          </div>
+        `;
+        return;
+      }
+
+      packagesGrid.innerHTML = filtered.map(pkg => {
+        const categoryLabel = pkg.category.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        const priceDisplay = pkg.priceType === 'fixed' 
+          ? `$${pkg.price.toLocaleString()}<span class="price-type">Fixed Price</span>`
+          : `$${pkg.price}/hr<span class="price-type">Hourly Rate</span>`;
+        
+        const productsDisplay = pkg.products.slice(0, 2);
+        const moreCount = pkg.products.length - 2;
+
+        return `
+          <article class="package-card">
+            <div class="card-top">
+              <span class="category-badge">${categoryLabel}</span>
+              <div class="price-badge">${priceDisplay}</div>
+            </div>
+            
+            <h3 class="package-title">${pkg.title}</h3>
+            <p class="package-summary">${pkg.summary}</p>
+            
+            <div class="package-products">
+              ${productsDisplay.map(p => `<span class="package-product-tag">${p}</span>`).join('')}
+              ${moreCount > 0 ? `<span class="package-product-more">+${moreCount} more</span>` : ''}
+            </div>
+            
+            <div class="card-divider"></div>
+            
+            <div class="expert-row">
+              <div class="expert-avatar">${pkg.expert.initials}</div>
+              <div class="expert-info">
+                <div class="expert-name">${pkg.expert.name}</div>
+                <div class="expert-meta">
+                  <span class="expert-rating">★ ${pkg.expert.rating}</span>
+                  <span>•</span>
+                  <span>${pkg.expert.country}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card-footer">
+              <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12,6 12,12 16,14"/>
+                </svg>
+                <strong>${pkg.timeline} weeks</strong>
+              </div>
+              <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <strong>${pkg.expertType === 'agency' ? 'Agency' : 'Freelancer'}</strong>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Search functionality
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        searchQuery = e.target.value.trim();
+        renderPackages();
+        renderActiveFilters();
+      }, 300);
+    });
+
+    // Expert type toggle
+    document.querySelectorAll('.toggle-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.toggle-option').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // In a real implementation, this would filter packages
+      });
+    });
+
+    // Clear filters
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      activeCategory = 'all';
+      selectedProducts = [];
+      searchQuery = '';
+      searchInput.value = '';
+      
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-category="all"]').classList.add('active');
+      
+      document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(cb => {
+        cb.checked = cb.value === 'english';
+      });
+      
+      document.querySelectorAll('.filter-sidebar input[type="number"]').forEach(input => {
+        input.value = '';
+      });
+      
+      document.querySelectorAll('.toggle-option').forEach(b => b.classList.remove('active'));
+      document.querySelector('.toggle-option[data-type="all"]').classList.add('active');
+      
+      renderProducts();
+      renderPackages();
+      renderActiveFilters();
+    });
+
+    // Initial render
+    renderPackages();
+  </script>
+</body>
+</html>
